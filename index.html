@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fbe2cc">
 <meta name="color-scheme" content="light">
-<title>Orange.</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧡</text></svg>">
+<title>Orange</title>
+<link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.css">
 <style>
-:root{--t:#f26a00;--bg:#fbe2cc;--ink:#1a1a1a;--mut:#6b6259;--soft:#ffe9d6;--sp:max(20px,env(safe-area-inset-bottom))}
+:root{--rs:calc(var(--sp) + 66px);--tp:max(20px,env(safe-area-inset-top));--t:#f26a00;--bg:#fbe2cc;--ink:#1a1a1a;--mut:#6b6259;--soft:#ffe9d6;--sp:max(20px,env(safe-area-inset-bottom))}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html{background:var(--bg)}
@@ -57,7 +57,7 @@ h1 span{color:var(--t)}
 #hub{left:20px}#home{left:20px}body.hub #home{left:80px}#again{right:20px}
 #pill{position:fixed;bottom:var(--sp);left:50%;transform:translateX(-50%);background:#fff;border-radius:30px;min-height:50px;padding:0 22px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:.92rem;font-variant-numeric:tabular-nums;z-index:10;white-space:nowrap;max-width:calc(100vw - 40px);transition:opacity .25s,transform .25s}
 #pill.off{opacity:0;transform:translateX(-50%) translateY(12px);pointer-events:none}
-@media(max-width:620px){#pill{bottom:calc(var(--sp) + 64px)}}
+@media(max-width:800px){#pill{bottom:calc(var(--sp) + 64px)}}
 /* parola */
 .board{display:grid;gap:6px;justify-content:center;margin:0 0 16px}
 .row{display:grid;grid-template-columns:repeat(5,minmax(0,52px));gap:6px;justify-content:center}
@@ -81,9 +81,6 @@ h1 span{color:var(--t)}
 .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:#f3e8dd;padding:8px;border-radius:14px;touch-action:none}
 .t{aspect-ratio:1;border-radius:10px;display:flex;align-items:center;justify-content:center;font:800 1.6rem 'Bricolage Grotesque';background:#faf3ec}
 .t.nw{animation:spawn .2s ease-out}
-/* riflessi */
-.rx{height:240px;border-radius:20px;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;font:800 1.7rem 'Bricolage Grotesque';color:#fff;background:#1a1a1a;cursor:pointer;transition:background .15s}
-.rx small{font:500 .9rem Montserrat;opacity:.85}
 /* tris */
 .seg{display:flex;background:var(--soft);border-radius:50px;padding:4px;margin-bottom:16px}
 .seg button{flex:1;border:0;background:none;border-radius:50px;padding:10px 6px;font-weight:600;font-size:.85rem;color:#8a4a1c;cursor:pointer;margin:0;transition:background .25s,color .25s}
@@ -92,6 +89,55 @@ h1 span{color:var(--t)}
 .tc{aspect-ratio:1;border-radius:14px;background:#faf3ec;border:0;font:800 2.8rem 'Bricolage Grotesque';margin:0;padding:0;cursor:pointer;transition:background .3s,color .3s}
 .tc.X{color:var(--t)}.tc.O{color:var(--ink)}
 .tc.w{background:var(--t);color:#fff}
+/* nuovi giochi */
+.f4{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;background:#f3e8dd;padding:8px;border-radius:14px;overflow:hidden}
+.f4c{aspect-ratio:1;border-radius:50%;border:0;background:#fff;box-shadow:inset 0 2px 4px rgba(0,0,0,.14);margin:0;padding:0;cursor:pointer}
+.disc{width:100%;aspect-ratio:1;border-radius:50%;pointer-events:none;z-index:1;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2),inset 0 0 0 4px rgba(255,255,255,.14);animation:fall calc(380ms + var(--d)*90ms) both}
+.disc.A{background:var(--t)}.disc.N{background:var(--ink)}
+.disc.w{box-shadow:inset 0 -3px 0 rgba(0,0,0,.2),0 0 0 3px #fff,0 0 0 6px var(--t);z-index:2}
+@keyframes fall{
+0%{transform:translateY(calc(var(--d)*(-100% - 6px) - 12px));animation-timing-function:cubic-bezier(.55,0,.9,.6)}
+62%{transform:translateY(0);animation-timing-function:ease-out}
+76%{transform:translateY(-9%);animation-timing-function:ease-in}
+88%{transform:translateY(0);animation-timing-function:ease-out}
+94%{transform:translateY(-2%);animation-timing-function:ease-in}
+100%{transform:translateY(0)}}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-2px}
+.tw{display:flex;flex-direction:row;gap:8px;flex:1;width:100%;min-height:0}
+.tp{flex:1;min-height:0;border:0;border-radius:16px;margin:0;padding:0;color:#fff;font:800 1.2rem 'Bricolage Grotesque';background:var(--ink);touch-action:none;cursor:pointer;transition:flex .1s,background .15s}
+.tp.o{background:var(--t)}
+.sm{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sp{aspect-ratio:1;border:0;border-radius:20px;margin:0;padding:0;opacity:.65;cursor:pointer;transition:opacity .1s,transform .1s}
+.sp.lit{opacity:1;transform:scale(.94)}
+/* schermo intero + nuovi tasti */
+@media(max-width:800px){:root{--rs:calc(var(--sp) + 130px)}}
+body.game main{max-width:none;padding:var(--tp) 16px var(--rs)}
+body.game #game{height:calc(100vh - var(--tp) - var(--rs));height:calc(100dvh - var(--tp) - var(--rs))}
+body.game .panel{max-width:none;height:100%;display:flex;flex-direction:column;position:relative}
+.ga{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;--w:300px;--h:300px;--s:min(var(--w),var(--h))}
+.panel .res{position:absolute;left:0;right:0;bottom:24px;margin:0 auto;width:min(420px,calc(100% - 40px));box-shadow:0 8px 30px rgba(0,0,0,.2);z-index:5}
+.tp{font-size:clamp(1.2rem,calc(var(--s)*.06),3rem)}
+.g-parola{--u:min(calc((var(--h) - 60px)/8.55),calc((var(--w) - 24px)/5),92px)}
+.g-parola .row{grid-template-columns:repeat(5,var(--u))}
+.g-parola .tile{font-size:calc(var(--u)*.55)}
+.g-parola .kb{width:min(var(--w),calc(var(--u)*8.8))}
+.g-parola .k{max-width:none;height:calc(var(--u)*.85);font-size:calc(var(--u)*.3)}
+.g-parola .k.w{font-size:calc(var(--u)*.24)}
+.g-memoria .mg,.g-2048 .g4,.g-simon .sm{width:var(--s)}
+.g-memoria .mc{font-size:calc(var(--s)*.1)}
+.g-2048 .t{font-size:calc(var(--s)*.07)}
+.g-tris .seg{width:min(100%,520px)}
+.g-tris .ttt{--b:min(var(--w),calc(var(--h) - 72px));width:var(--b)}
+.g-tris .tc{font-size:calc(var(--b)*.2)}
+.g-forza4 .f4{width:min(var(--w),calc(var(--h)*1.16))}
+.ib.ink{background:var(--ink)}
+#reset{right:20px}#gh{right:80px}body.game #reset{right:80px}body.game #gh{right:140px}
+#dlg{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:fade .2s both}
+@keyframes fade{from{opacity:0}}@keyframes fadeout{to{opacity:0}}
+#dlg.out{animation:fadeout .2s both}
+.dbox{background:#fff;border-radius:22px;padding:24px 22px;max-width:360px;text-align:center;animation:in .3s cubic-bezier(.16,1,.3,1) both}
+.dbox h3{font-size:1.5rem;margin-bottom:8px}.dbox p{margin:0 0 6px;color:var(--mut);font-size:.9rem;line-height:1.5}
+.dbt{display:flex;gap:10px;justify-content:center}.btn.sec{background:var(--soft);color:#8a4a1c}
 </style>
 </head>
 <body>
@@ -106,6 +152,9 @@ h1 span{color:var(--t)}
 <a class="ib" id="hub" href="https://hub5d.lollo.dpdns.org/" aria-label="Torna a Hub 5D" title="Torna a Hub 5D" hidden><i class="fa-solid fa-arrow-left"></i></a>
 <button class="ib off" id="home" aria-label="Torna alla home" title="Home"><i class="fa-solid fa-house"></i></button>
 <div id="pill" class="off" role="status" aria-live="polite"></div>
+<a class="ib ink" id="gh" href="https://github.com/lollo21x/orange/" target="_blank" rel="noopener" aria-label="Codice su GitHub" title="GitHub"><i class="fa-brands fa-github"></i></a>
+<button class="ib" id="reset" aria-label="Azzera punteggi" title="Azzera punteggi"><i class="fa-solid fa-trash-can"></i></button>
+<div id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dt"><div class="dbox"><h3 id="dt">Azzerare i punteggi?</h3><p>Record e statistiche di tutti i giochi verranno cancellati. Non si può annullare.</p><div class="dbt"><button class="btn sec" id="dno">Annulla</button><button class="btn" id="dyes">Azzera</button></div></div></div>
 <button class="ib off" id="again" aria-label="Ricomincia" title="Ricomincia"><i class="fa-solid fa-rotate-right"></i></button>
 
 <script>
@@ -126,196 +175,29 @@ let cur=null,keyH=null,cleanup=null,busy=false,pushed=false;
   if(fh){$('#hub').hidden=false;document.body.classList.add('hub')}
 })();
 
-/* Archivio curato: parole italiane comuni, tutte di cinque lettere. */
-const WL_BASE=[...new Set(`
-abito aceto acido acqua adesso aglio agile agnello aiuto alba album alito allievo alzare amico anello angelo ansia apeggio aprile ardenza arena argento aroma asilo astro atomo attore audio aurora avere avvio azione
-bacio bagli bagno ballo banda barba barca banco bardo basta becco bella berlo bianco bimbo birra biscia bolla bomba bordo bosco botte bravo breve brina bruno buono burro
-cadere caldo calma camel cambio campo canto carne carta causa celare cena cento cerco certo cesto cibo cima cinque cippo circo clima cocco colla colmo colpa colpo colore comma conto cuore corso corte cosmo costa cotta crema croce
-danza debito destra detto diavolo dieta direi disco donna dente dolce dono dovevo dubbio duomo
-eclisse edera effetto eguale elefante elica emerso enigma entra epoca erba eroe esame esito estate etica etnia
-facce facile fallo falco fame fango farsi fasce fatica favola felice ferma ferro festa fiaba fiore fiume foglia forza forno forte fosso freddo frigo frutta fuoco fuoco furore
-gallo gamba gara gatto gelato gemma gente gesto giallo gioco gioia giovane giro giusto globo gnomo gola gomma grado grano grave greco grido guida gusto
-hotel idolo idea ideale idoneo igiene immane indice indole ingresso inizio isola
-laceo ladro lago lampo lana larga largo lastra latte legge legno lento letto lieve linea lingua lira libro limone lince lista litro luogo luce lunga lupo
-madre magro maglia mamma mano mare mario marca marmo maschio massa miele metro mezzo minestra molla monte mondo morale mosca moto muro
-nanna naso nave nebbia neonato nero nido nodo nome nonno norma notte nuovo nuvola
-occhio odore olio oltre ombra onda onore opera orario orso orto osare ossa ottimo
-padre paglia paese palla palma pane parco parete parte pasta patata patto pausa pazzo pecora pedale penna pensa peso pietra pigro pista pizza polso ponte porta pozzo prato preda prima privo prova
-quadro quasi quota
-radice radio ramo randa rapida rete ritmo riva roccia rosa rosso rotta ruota
-sabbia sacco saggio salire salto salvia sangue scala scalo scuola scena scuro sedia segno seme sesto sete sfida sirena sogno sole sonno sopra sorta spazio spesa spina sposo stadio stella stile stima stoffa strada suono
-tacco tardi tasto tavola tempo tenda terra testa tigre timido tinta tondo torre torta tosse treno tribu trono tuono turno
-udire uguale ulivo umano umore unico unire unito uscio usare utile
-valle valore vasca vecchio verde vetro viaggio viale vigna viola vivo vizio voce voglia volare volta vuoto
-zaino zappa zebra zero zolfo zona zucca
-abbia abile abusi adagi adora aerei afoso agire agita aiuta alito alzai amara amato ampie animo anice anodo ansie arido arrivi aspro assetto attesa attrae aurora avaro avrai
-balzo banco beato bella bello benda beviamo beffa bimbo biondo borsa bosco bramo brava breve brina bruno brucia
-cabina cacao cagna calza cambio canna canone canto capra carie carota casco cassa causa celata cenere cento cerco chiaro chiodo cicca cigno ciliegia citta cloro cocci colla colpo comma copra corno corso cosce costa crepa crisi crosta
-dadino danno degno denti derby deserto detto dimora disco divano doccia dolce domani donna dotare dubbio duomo
-edile edita egida elogi entra erede erica esile esito estero etere etica
-faina fango farro fatale fatica felpa fermo fiamma fiera figlio fisso fiuto folata folto fonda fondo forche forma forte fosse foto frana fresa fresco frigo frutto fucile fuga furbo
-gaffa gancio gatta gelato gemme genio gente gergo ghisa giara gilda goccia golfo gomito gonfio gonna gorilla grata greve grida grumo guaio guanto guida gusto
-habitat ideale idolo igloo ignora illeso imita impeto incrocio indio ingegno inizio invito iride ironia isola
-ladra laguna lancia lardo lascio lascia latte lavora leale lento lepre lieve linea liscia lista lodo logica lorda lotto lucido lume luna lupo
-macchia madre magia magro mais mala mano mappa marzo maschio massa matita media medico melone menta merce merito mese messo metallo metro miele mille mossa moto muschio mutuo
-nazione nastri natale nausea nebbia nemico nervo nido ninna nodo notte nuovo
-occhi odora offesa olmo ombra oncia onda opera orata ordine orme oro ortica osare ossa ostia ottava ottimo
-pacato pagare paglia palmo panda pane parata parco parere parli parola passo pasta patto pausa pavone pecora pedina penna penso perla pesce petalo pezzo piano pigna pigro pila pinna pinta pizzo polpa polso ponte porta posto prato presa prima prova
-quasi quota
-radar radio ragno ramo rapace rapido ratto reale regia remo rete ricco riga rima riso rito roccia rosa rosso rotta ruota
-sacco saggio salire salone salto saluto sabbia scalo scopa scuro sedano sedia segno serio servo sesto seta sfida siero sigaro silenzio simile sinodo sirena sogno sole sonno sopra sorso spazio spesa spiga spina sport stella stile stima stiva stoffa strada suolo suono
-tacca tardi tasto tavolo tela tema tempo tenda terra testa tigre timore tinta titolo tono torre torta tosse trave treno trippa trono tuono turno
-udire ulivo umano umido unico unire urtare uscio usare utile
-valle valore vasca vecchio verde vetro vetta viaggio viale vigna viola virile viso vista vita voce voglia volare volta volpe vuoto
-zaino zappa zebra zero zolfo zona zucca altro amare amore ampio anche anima assai basso bocca cielo circa collo corpo corsa entro fatto folla forse frase fuori lotta lungo medio mente messa molto morte nulla paura pelle piede pieno poeta porre porto primo punta punto quale regno resto russo sacro scopo senso senza serie sotto stare stato tanto terzo tutto vario vasto vento verso villa volto zitto
-`.trim().split(/\s+/).filter(w=>/^[a-z]{5}$/.test(w)))];
-const WL_EXTRA=`
-abate abati abbai abete abeti abili abiti abusa acida acide acidi acque acuta acute
-acuti acuto addii addio adiri aditi adito adori adula aduli aduna aduni aerea aeree
-afona afone afoni afono afosa afose afosi agili agiti aiuti alcol alcun alghe aliti
-altra altre altri amaca amano amari amaro amata amate amati amava amavi amavo amena
-amene ameni ameno amica amici amino amori ampli andai andar anime animi annoi antri
-antro apice apici appai aprii arano arare arata arate arati arato arava aravi aravo
-archi ardua ardue ardui arduo arida aride aridi arino armai aromi ascia asili asina
-asine asini asino asola asole aspra aspre aspri astri atomi atrii atrio attua attui
-aurea auree aurei aureo avara avare avari avete aveva avevi avevo avida avide avidi
-avido avrei avuto avvia avvii babbi babbo bachi bacia badai baffi baffo bagna bagni
-balia balie balla balza balze balzi banca bande barai barra barre basai bassa batta
-batti batto baule bauli bazar beata beate beati beffe belli belva belve bende bendi
-beone beoni berci bersi bieco bimba bimbe bimbi birre bisca bisce bocce bocci bolle
-bombe bordi borgo boria borie borse bozza bozze brace braci brama brani brano brave
-bravi brevi brine brodi brodo bruci bruna brune bruti bruto buche buchi buffa buffe
-buffi bugia bugie bulbi bulbo buona buone buoni burla burle burli burri bussa bussi
-busti busto butti cacce cacci cadde caddi cagne calai calci calda calde caldi calli
-callo calme calmi calva calve calvi calvo calze calzi cambi campa canne canta canti
-capre carro carte casse casta caste casti casto cause causi cauta caute cauti cauto
-cavai cedri celai cella celle cenai cenni cerca certa certe certi cervi cervo cessa
-cessi cesta cesti cetra cetre china chini cicli ciclo cieca cieco cieli cifra cifre
-cigli cigni cinse cinta ciste cisti citai clero climi colai colli colma colme colmi
-colpe colse colta colti colto conci conia conii conta conte conti copia copie copre
-copro corda corde corna corpi corre corri corse corsi corta corti corto corvi corvo
-cosmi coste costi cotte cotti cotto covai cozza cozze cozzi crani creai creda credi
-credo creme cremi crepe crepi creta crete croci cruda crude crudi crudo cruna crune
-culla culle culli culti culto cuoca cuoco cuoio cuori curai curve curvi dacci dagli
-daini daino dalla dalle dallo dammi dando danna danni danzi darai darci darei darla
-darle darmi darne darsi darti darvi datai datti debba debbo degli degna degne degni
-della delle dello demmo densa dense densi denso desse desta desti detta dette detti
-diamo diari dicci dicon dieci diede diedi diete dighe digli dilla dille dillo dimmi
-dinne dirai dirci dirla dirle dirlo dirmi dirne dirsi dirti dirvi disse dissi dista
-disti docce dogma dogmi dolci domai donai donne doppi dorma dorme dormo dorsi dorso
-dosai dotai dotta dotte dotti dotto dover dubbi duchi duomi durai ebano ebete ebeti
-ebrea ebree ebrei ebreo edere educa eleva elevi elude eludi eludo elusa eluse elusi
-eluso emana emani emula emuli entri epica epici epico epura epuri erano eredi erige
-erigi erigo errai esami esche esige esili esime esimi esimo esiti espia espii esser
-esula esule esuli evita eviti facci faggi fagli falce falci falda falde falla falle
-falsa false falsi fammi fanne fanno fante fanti farai farei farla farle farli farlo
-farmi farti farvi fatta fatte fatti fende fendi fendo ferie ferii ferme fermi ferri
-fessa fesse fessi fesso feste fetta fette fichi fieni fieno fiere fieri fiero figli
-filai finge fingi fingo finii finse finsi firma firme firmi fisco fissa fisse fissi
-fitta fitte fitti fitto fiumi fiuta fiuti fluii foche fogli fogna fogne folle folta
-folte folti fondi forai forme formi forti forze forzi fosco fossi foste fosti frane
-frani frasi frate frati freni froda frodi fruga fugai fugga fugge fughe fughi fumai
-fummo funge fungo furba furbe furbi furti furto fusti fusto galli gambe gambi gambo
-gamma ganci garza garze gelai gelsi gelso germe germi gessi getta getti giace gigli
-gioca giogo gioie gioii giova giovi girai giura globi gobba gobbe gobbi gocce goffa
-goffe goffi goffo golfi gomme gonfi gonne gorgo grafi grafo grane grate grati grato
-grava gravi grazi gridi grigi guada guadi guide guidi gusci gusta gusti hanno idoli
-imiti inizi invia invii iodio isole isoli istmi istmo lacca lacci ladre ladri laghi
-laica laici laico lampi lance lanci landa lande lapis lasci latra latri latta lavai
-leali lecca lecci legai legga leggi leggo leghe leghi legna legni lembi lembo lente
-lenti lenza lenze leone leoni lepri lerce lerci lessa lesse lessi lesta leste lesti
-lesto letta lette letti levai liana libra libre libri licei liceo lieta liete lieti
-lieto lievi linda linde lindi lindo linee lisca lisci liste litri lodai lorde lordi
-losca losco lotte lotti lussi lutti lutto madri maggi magra magre mamme manca mance
-manda mandi mangi manie manzi manzo mappe marce marea maree marmi masse massi masso
-matta matti matto mazza mazzi mazzo medie melma melme menai mensa mense mento merci
-merli messe messi mesta mesti metri metta mette metti metto mezza mezze mezzi micce
-mieta mieti mieto milza milze miope miopi mirai mista miste misti mogli molle molta
-molte molti monca monco mondi monti morii morir morsa morse morsi morso morta morti
-morto mosci mosse mossi mosso mozza mozze mozzi mucca muffa muffe multa multe muoia
-muoio muore muori muova muove muovi muovo musei museo mutai nafta nafte nappa narra
-narri nasce nasco nause navig negai neghi negli negre nella nelle nello nervi nevai
-nevic ninfa ninfe nomin nonna nonne nonni norme notai noter notti novit nozze nuche
-nudit nullo numer nunzi nuora nuore nuota nuoti nuova nuove nuovi nutre obbed obera
-oberi oblia oblii occup odiai odier odino odono odori offra offre offro olezz oliai
-olier olino oliva olive ombre omeri omero ondul oneri onest onice onora onori opaca
-opere operi opina opini optai opter orafa orafe orafi orafo orale orali orari orchi
-ordii ordin ordir orlai orler ormai ornai orner osano osata osate osati osato osava
-osavi osavo oscur osino ospit ottur ovale ovali ovile ovili ovvia oziai ozier ozino
-pacco padri paesi pagai paghi palco pales palle palme palpa palpi panca pance panna
-panne panni panno pappa pappe parit parla parsa parso parto parve passa pasti patta
-patti paure pause pazza pazze pazzi pecca pedin pegni pegno pelai peler pelli penai
-penda pendi pendo pener pensi perle perni perno persa perse persi perso pesai pesca
-pesci peser peste pesti petti petto pezza pezzi piace piaci piaga piana piane piani
-piant piedi piega piena piene pieni pigli pigol pigra pigre pigri pinne pinte pinza
-pinze piomb piove piste piuma piume pizze pizzi placc plasm plebe plebi plico poche
-pochi podio poema poemi poeti poggi polli pollo polpe polsi pompa pompe pompi ponti
-popol poppa poppe porge porlo porri porse porte porti porvi posai poser possa possi
-posso posta poste posti potea potei poter pozza pozze pozzi pranz prati prede predi
-prega pregi prema premi premo prese presi preso press prest prete preti prill prime
-primi priva prive privi prode prodi proib prole prosa prose prove provi pugni pulce
-pulci pulii pulir pulsa pulsi punge pungo punse punsi punte punti purga puzza puzze
-puzzi quali quass quell quest quote quoti radia radun raggi ragni ramai rampa rampe
-ranci rango rapai raper rapii rapir rarit rasoi raspa raspi ratti rauca rauco rayon
-razza razze razzi razzo reali realt reati reato rebus recai reced rechi recit regal
-regge reggi reggo regna regni regol releg remai remer renda rende rendi rendo renna
-renne reput ressa resse ressi resta resti retro retta rette retti retto revoc rialz
-riava riave riavi riavo ribad ribes ricam ricav ricca ricci ricev riemp rifer rifin
-righe rileg rilev rinvi rione rioni ripag ripar ripet ripos ripul risan risma risme
-rison rissa risse ritir ritmi ritta ritte ritti ritto riusc rived rivel rocce roghi
-romba rombi rompa rompe rompi rompo ronda ronde ronza ronzi rosol rospi rospo rossa
-rosse rossi rotol rotte rotti rotto rovin rozza rozze rozzi rozzo rubai ruber rughe
-rulla rulli rumin ruoli ruolo ruote ruppe russa russi sacra sacre sacri sagge saggi
-salai salda salde saldi saler salga salir salma salme salmo salpa salpi salsa salse
-salta salti salut salve salvi sanai saner sanno santa sante santi santo saper sappi
-sarai sarei sarta sarte sarti sarto sassi sasso sazia sazie sball sbalz sbarc sbarr
-sbatt sbava sbavi sbend sbiad sbran sbrig sbuff scada scade scadi scado scafi scald
-scale scali scamp scapp scart scass scatt scava scavi scema sceme scemi scene scesa
-scese scesi sceso sciup scoli scolp scont scope scopi scopr scord scort scost scott
-scova scovi scozz screm scrut scudi scudo scura scure scusa scuse scusi sdegn secca
-sedai seder sedie seggi seghe segna segni segua segue seguo selci sella selle selva
-selve sembr semin sensi senta sente sento separ seppe seppi serba serbi seria serra
-serre serri serva serve sessi sesso setta sette sfama sfami sfera sfere sfibr sfide
-sfidi sfila sfili sfior sfoci sfoga sfond sfreg sgobb sgorg sgozz sgran sgrav sgrid
-siamo siano siate sibil sidro sieda siede siedi siedo siepe siepi sieri siete sigla
-sigle silur simul situa situi slega slent slitt sloga smalt smarr sment smezz smise
-smisi smont smorz snoda snodi soave soavi sobri socio sodio soffi soffr sogna sogni
-solai solca somma somme sommi sonda sonde sondi sonni sopii sopir sorci sorda sorde
-sordi sordo sorge sorse sorsi sorte sorto sosia sosta soste sosti sozza sozze sozzi
-sozzo spacc spada spade spago spalm spara sparl spart spazi spazz speci spell spera
-sperd speri spese spesi spett spezz spian spicc spieg spill spine spira spiri spola
-spole sporc sposa spose sposi spost sprec sprem spron spuma spume spunt sputa sputi
-stacc stadi stamp stana stanc stani stapp stata state stati stava stavi stavo stazz
-steli stelo stent sterz stesa stese stesi steso stili still stime stimi stira stiri
-stive stivi stola stole stona stoni stord storm storn strem strid strip stucc studi
-stufa stufe stufi stura sturi succo sudai suder sugli suini suino sulla sulle sullo
-sunto suola suole suona suoni suora suore super svaga svern svest sviai svier svisa
-svisi svita sviti svolt svuot tacci tagli talco talpa talpe tanga tanta tante tanti
-tappa tappe tappi tarda targa tarpa tarpi tasca tassa tasse tasta tasti tatti tatto
-tatua tatui tazza tazze tedia telai tempi tempr tende tener tenga tengo tenia tenie
-tenne tenni tenta tenti tenue tenui terga terge tergi tergo terme termi terna terne
-terre tersa terse tersi terso tessa tessi tesso testi tetra tetre tetri tetro tetti
-tetto tibia tibie tiene tieni tigli tigna tigne tigri timbr tinte tinti tinto tirai
-tirer titub tizia tizie tizio tocca toghe togli tolga tolgo tolse tolsi tolta tolte
-tolti tolto tomba tombe tonda tonde tondi tonfi tonni tonno tonta tonte tonti tonto
-toppa toppe torba torbe torce torna torne torri torte torti torto tosai toser tosta
-toste tosti tozza tozze tozzi tozzo train trama trame trami trarr tratt travi trema
-tremi treni trill trita trite triti tronc troni trota trote trott trova trovi trucc
-truff tubai tuber tuffa tuffi tulle tuona tuoni turai turba turer turni turri tutta
-tutte tutti udita udite uditi udito udiva udivo ultim ulula ululi umana umane umani
-umida umide umile umili umori unica unici unite uniti univa univi univo urlai usano
-usata usate usati usato usava usavi usavo uscii uscir usino usura usure utili vacca
-vaghe vaghi vagli valga valgo valli vallo vampi vanga vanno vanta vanti varia varie
-vasta vaste vasti veder vegli velai velli vello venda vendi vendo venga venir venne
-venni venti verbi verbo verdi verga verme vermi versa versi verte vespa vespe vessa
-vessi veste vesto vetri vette vetto vezzi vezzo viali vibra vibri video viene vieni
-vieta vieti vigne ville vinai vince vinci vinco vinta vinte vinti vinto viole violi
-vispa vispe vispi vispo visse vissi viste visti vitti vitto vizia vogai voghi volai
-voler volge volgi volgo volle volli volpi volse volte volti vuole vuota vuote vuoti
-zaini zampa zampe zanna zanne zappi zecca zeppa zeppe zeppi zitta zitte zolla zolle
-zoppa zoppi zuffa zuffe zuppa zuppe
-`.trim().split(/\s+/).filter(w=>/^[a-z]{5}$/.test(w));
-const WL=[...new Set([...WL_BASE,...WL_EXTRA])];
+/* Archivio curato: parole italiane comuni di cinque lettere. */
+const WL=`
+abete abito aceto acido acqua aglio aiuto album amaro amico ampio anice anima ansia antro arena aroma asilo
+astro atomo audio avaro bacio bagno balzo banco barba barca basso becco bimba bimbo birra bocca bolla bomba
+borsa bosco botte bravo breve brina bruno burro calma campo canna canto capra carne carro carta casco cassa
+causa cento certo cesta ciclo cielo cifra cigno cinta circo clima colla colpo conto corda corno corpo corso
+corte costa cotto crema croce crudo cuoco cuore curva danza dardo dente dieta disco dolce donna drago duomo
+ebano elica epoca esame etere etica falco fango farro fetta fiaba fibra fiero fiore fiume folla fondo fonte
+forno forte forza frase freno fungo fuoco furto gallo gamba gatto gemma genio gesso gesto gioco gioia globo
+golfo gomma grado grano grido guida gusto idolo iride isola ladro lampo larva latte legno lente lento lepre
+letto libro linea lista litro lotta lungo luogo lusso madre magia magro mamma mango mappa marea marmo massa
+mazza menta mente mento merce merlo metro mezzo miele molla mondo monte morte mosca mosto motto mucca museo
+nonna nonno norma notte nulla nuovo occhi ombra onore opera orale ovest pacco padre paese palco palla palma
+panda panna parco passo pasta patto paura pausa pelle penna perno pesca pesce pezzo piano piega pieno pigro
+pista pizza poeta polpo polso pompa ponte porta porto posto pozzo prato preda prete prima primo prova pugno
+punto quale quota radio ragno razza regno resto ritmo rosso rotta rugby ruota sacco sacro salsa salto sarto
+sasso scala scena scopo scudo secco sedia segno senso serie sfera sfida sfogo siepe sigla sogno solco soldo
+sonno sopra sorso sorte sosta spada spago spesa spiga spina sport stile stufa succo suolo suono tacco tardi
+tasca tasto tazza tempo tenda terra testa tetto tigre tinta tomba tondo tonno torre torso torta tosse trama
+trave treno trono trota tuono turno tutto ulivo umido umore unico usare utile vacca valle vampa vanga vasca
+vento verde verme verso vespa vetro vetta vigna villa viola virus vizio volpe volta volto vuoto zaino zampa
+zebra zolla zucca zuffa zuppa
+`.trim().split(/\s+/);
 const MI=['🍊','🦊','🔥','🌅','🥕','🏀','🧡','🎃','🚀','🌈','⭐','🍀','🐼','🐸','🐙','🦋','🍎','🍉','🍓','🍕','🎈','🎸','⚽','🏆','🎲','🧩','🎨','📚','✈️','🚲','🌻','🌙','☀️','🌊','⛄','🎯','🪁','🐳','🦄','🐝','🍪','🍩','🍔','🌵','🎪','🪐','💎','🎁'];
 const nextWord=()=>{
   let bag=ls.g('parola_borsa',[]).filter(w=>WL.includes(w));
@@ -325,7 +207,7 @@ const nextWord=()=>{
 
 function result(p,t,s){
   const d=ce('div','res in','<strong>'+t+'</strong><span>'+s+'</span>'),b=ce('button','btn','Rigioca');
-  b.onclick=start;d.append(b);p.append(d);
+  b.onclick=start;d.append(b);$('#panel').append(d);
 }
 
 /* ---------- PAROLA ---------- */
@@ -408,7 +290,7 @@ function g2048(p){
     gr.innerHTML='';
     b.forEach((v,i)=>{
       const t=ce('div','t'+(i==nw?' nw':''),v||'');
-      if(v){const e=Math.log2(v);t.style.background='hsl(24 95% '+Math.max(92-e*5.5,38)+'%)';t.style.color=e>2?'#fff':'#5a3a1c';if(v>999)t.style.fontSize='1.15rem'}
+      if(v){const e=Math.log2(v);t.style.background='hsl(24 95% '+Math.max(92-e*5.5,38)+'%)';t.style.color=e>2?'#fff':'#5a3a1c';if(v>999)t.style.fontSize='calc(var(--s)*.05)'}
       gr.append(t)});
     pill('Punti '+sc+' · Record '+best());
   }
@@ -434,30 +316,6 @@ function g2048(p){
     if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;
     mv(Math.abs(dx)>Math.abs(dy)?(dx<0?0:2):(dy<0?1:3))});
   add();add();draw();
-}
-
-/* ---------- RIFLESSI ---------- */
-function riflessi(p){
-  const bx=ce('div','rx','Tocca per iniziare');bx.setAttribute('role','button');bx.tabIndex=0;p.append(bx);
-  let st=0,t0=0,to=null,rs=[];
-  const set=(c,h,s)=>{bx.style.background=c;bx.innerHTML=h;st=s};
-  const wait=()=>{set('#1a1a1a','Aspetta l\'arancione…',1);to=setTimeout(()=>{set('#f26a00','ORA!',2);t0=performance.now()},1000+rnd(3000))};
-  pill('5 round · media dei tempi');
-  const hit=()=>{
-    if(st==0||st==3)return wait();
-    if(st==1){clearTimeout(to);set('#c0392b','Troppo presto!<br><small>Tocca per riprovare</small>',3);return}
-    if(st==2){
-      const t=Math.round(performance.now()-t0);rs.push(t);
-      const m=Math.round(rs.reduce((x,y)=>x+y)/rs.length),bs=ls.g('riflessi',null);
-      if(!bs||t<bs)ls.s('riflessi',t);
-      if(rs.length==5){pill('Media finale '+m+' ms');set('#1a1a1a',m+' ms di media<br><small>Tocca per ripartire</small>',4)}
-      else{pill('Round '+rs.length+'/5 · media '+m+' ms');set('#1a1a1a',t+' ms<br><small>Tocca per continuare</small>',3)}
-      return}
-    rs=[];wait();
-  };
-  bx.onpointerdown=hit;
-  bx.onkeydown=e=>{if(e.key==' '||e.key=='Enter'){e.preventDefault();hit()}};
-  return()=>clearTimeout(to);
 }
 
 /* ---------- TRIS ---------- */
@@ -505,15 +363,111 @@ function tris(p){
   draw();msg();
 }
 
+/* ---------- FORZA 4 ---------- */
+function forza4(p){
+  const R=6,C=7,NM={A:'Giocatore 1',N:'Giocatore 2'},CL={A:'var(--t)',N:'var(--ink)'};
+  let b=Array(R*C).fill(''),turn='A',end=false;
+  const gr=ce('div','f4'),discs=[];
+  for(let i=0;i<R*C;i++){
+    const c=ce('button','f4c');c.style.gridArea=(Math.floor(i/C)+1)+'/'+(i%C+1);
+    c.setAttribute('aria-label','Colonna '+(i%C+1));c.onclick=()=>drop(i%C);gr.append(c)}
+  p.append(gr);
+  const chk=()=>{for(let r=0;r<R;r++)for(let c=0;c<C;c++){const v=b[r*C+c];if(!v)continue;
+    for(const[dr,dc]of[[0,1],[1,0],[1,1],[1,-1]]){const l=[];
+      for(let k=0;k<4;k++){const y=r+dr*k,x=c+dc*k;if(y<0||y>=R||x<0||x>=C||b[y*C+x]!=v)break;l.push(y*C+x)}
+      if(l.length==4)return l}}return null};
+  const msg=()=>pill('<span class="dot" style="background:'+CL[turn]+'"></span>Tocca a '+NM[turn]);
+  function drop(c){
+    if(end)return;
+    for(let r=R-1;r>=0;r--)if(!b[r*C+c]){
+      b[r*C+c]=turn;
+      const d=ce('span','disc '+turn);d.style.gridArea=(r+1)+'/'+(c+1);d.style.setProperty('--d',r+1);
+      gr.append(d);discs[r*C+c]=d;
+      const w=chk();
+      if(w||!b.includes('')){
+        end=true;
+        const t=w?'Vince il '+NM[turn]+'!':'Pareggio',s=ls.g('f4',{a:0,n:0,d:0});
+        w?(turn=='A'?s.a++:s.n++):s.d++;ls.s('f4',s);
+        setTimeout(()=>{(w||[]).forEach(i=>discs[i].classList.add('w'));pill(t);
+          setTimeout(()=>result(p,t,'G1 '+s.a+' · G2 '+s.n+' · Pareggi '+s.d),500)},380+90*(r+1)+200);
+        return}
+      turn=turn=='A'?'N':'A';msg();return}
+    pill('Colonna piena');
+  }
+  msg();
+}
+
+/* ---------- TIRO ALLA FUNE ---------- */
+function fune(p){
+  let x=50,end=false;
+  const w=ce('div','tw'),a=ce('button','tp o','TOCCA!'),z=ce('button','tp','TOCCA!');
+  w.append(a,z);p.append(w);pill('Giocatore 1 a sinistra · Giocatore 2 a destra');
+  const pull=(d,n)=>e=>{
+    e.preventDefault();if(end)return;
+    x=Math.max(0,Math.min(100,x+d*3));a.style.flex=x||1;z.style.flex=100-x||1;
+    if(x<=8||x>=92){end=true;const t='Vince il Giocatore '+n+'!',s=ls.g('fune',{1:0,2:0});s[n]++;ls.s('fune',s);
+      pill(t);result(p,t,'G1 '+s[1]+' · G2 '+s[2])}
+  };
+  a.onpointerdown=pull(1,1);z.onpointerdown=pull(-1,2);
+  a.style.flex=z.style.flex=50;
+}
+
+/* ---------- DUELLO LAMPO ---------- */
+function duello(p){
+  const P=[ce('button','tp'),ce('button','tp')],sc=[0,0];
+  let st=0,to=null,end=false;
+  const w=ce('div','tw');w.append(P[0],P[1]);p.append(w);
+  const set=(t,c)=>P.forEach(b=>{b.textContent=t;b.style.background=c||''}),
+  sp=()=>pill('Giocatore 1: '+sc[0]+' · Giocatore 2: '+sc[1]);
+  const wait=()=>{st=1;set('Aspetta…');to=setTimeout(()=>{st=2;set('ORA!','#f26a00')},1500+rnd(3000))};
+  const point=n=>{
+    sc[n]++;st=0;sp();
+    if(sc[n]==3){end=true;const t='Vince il Giocatore '+(n+1)+'!';pill(t);result(p,t,sc[0]+' a '+sc[1]);return}
+    set('Punto al Giocatore '+(n+1)+'. Tocca per continuare');
+  };
+  P.forEach((b,n)=>b.onpointerdown=e=>{
+    e.preventDefault();if(end)return;
+    if(st==0)return wait();
+    if(st==1){clearTimeout(to);point(1-n);return}
+    if(st==2)point(n);
+  });
+  set('Tocca per iniziare');sp();
+  return()=>clearTimeout(to);
+}
+
+/* ---------- SIMON ---------- */
+function simon(p){
+  const col=['#f26a00','#f2c200','#2e9e5b','#2f6fd6'],seq=[],tm=[];
+  let i=0,ok=false,over=false;
+  const g=ce('div','sm'),bs=col.map((c,n)=>{const b=ce('button','sp');b.style.background=c;b.setAttribute('aria-label','Pad '+(n+1));b.onclick=()=>tap(n);g.append(b);return b});
+  p.append(g);
+  const fl=n=>{bs[n].classList.add('lit');setTimeout(()=>bs[n].classList.remove('lit'),300)};
+  function play(){
+    ok=false;i=0;seq.push(rnd(4));pill('Guarda… livello '+seq.length);
+    seq.forEach((n,k)=>tm.push(setTimeout(()=>fl(n),700+k*600)));
+    tm.push(setTimeout(()=>{ok=true;pill('Tocca a te · livello '+seq.length)},700+seq.length*600));
+  }
+  function tap(n){
+    if(!ok||over)return;fl(n);
+    if(n!=seq[i]){over=true;ok=false;const b=ls.g('simon',0),s=seq.length-1;if(s>b)ls.s('simon',s);
+      pill('Sbagliato!');result(p,'Sbagliato!','Sequenza di '+s+' · Record '+Math.max(b,s));return}
+    if(++i==seq.length){ok=false;tm.push(setTimeout(play,800))}
+  }
+  play();return()=>tm.forEach(clearTimeout);
+}
+
 /* ---------- MENU E NAVIGAZIONE ---------- */
 const G=[
   {id:'parola',n:'Parola',i:'fa-spell-check',d:'Indovina la parola di 5 lettere in 6 tentativi, stile Wordle.',r:'Hai 6 tentativi. Arancione: lettera al posto giusto. Chiaro: la lettera c\'è, ma altrove. Vale qualsiasi sequenza di 5 lettere.',b:()=>{const s=ls.g('parola',{w:0,p:0});return s.w+' vinte su '+s.p},run:parola},
   {id:'memoria',n:'Memoria',i:'fa-clone',d:'Trova tutte le coppie con meno mosse possibile.',r:'Gira due carte alla volta e trova le 8 coppie con meno mosse possibile.',b:()=>{const x=ls.g('memoria',null);return x?'Record: '+x+' mosse':'Nessun record'},run:memoria},
   {id:'2048',n:'2048',i:'fa-border-all',d:'Unisci i numeri uguali e arriva più in alto che puoi.',r:'Usa le frecce oppure scorri col dito. I numeri uguali si uniscono.',b:()=>'Record: '+ls.g('2048',0),run:g2048},
-  {id:'riflessi',n:'Riflessi',i:'fa-bolt',d:'Quanto sei veloce? Misura il tuo tempo di reazione.',r:'Tocca appena il riquadro diventa arancione. Se anticipi, il round non vale.',b:()=>{const x=ls.g('riflessi',null);return x?'Record: '+x+' ms':'Nessun record'},run:riflessi},
-  {id:'tris',n:'Tris',i:'fa-hashtag',d:'Sfida un amico sullo stesso schermo, o il computer.',r:'Si gioca a turno sullo stesso schermo: il primo tocco è di X, il secondo di O.',b:()=>{const s=ls.g('tris',{x:0,o:0,d:0});return 'X '+s.x+' · O '+s.o+' · P '+s.d},run:tris}
+  {id:'tris',n:'Tris',i:'fa-hashtag',d:'Sfida un amico sullo stesso schermo, o il computer.',r:'Si gioca a turno sullo stesso schermo: il primo tocco è di X, il secondo di O.',b:()=>{const s=ls.g('tris',{x:0,o:0,d:0});return 'X '+s.x+' · O '+s.o+' · P '+s.d},run:tris},
+  {id:'forza4',n:'Forza 4',i:'fa-circle-dot',d:'In due sullo stesso schermo: allinea quattro dischi.',r:'Si gioca a turno: tocca una colonna per far cadere il disco. Vince chi allinea 4 dischi in orizzontale, verticale o in diagonale.',b:()=>{const s=ls.g('f4',{a:0,n:0,d:0});return 'G1 '+s.a+' · G2 '+s.n+' · P '+s.d},run:forza4},
+  {id:'fune',n:'Tiro alla fune',i:'fa-users',d:'Sfida in due: chi tocca più veloce vince.',r:'Giocatore 1 a sinistra, Giocatore 2 a destra. Tocca più in fretta che puoi: ogni tocco allarga la tua area. Vince chi occupa quasi tutto lo schermo.',b:()=>{const s=ls.g('fune',{1:0,2:0});return 'G1 '+s[1]+' · G2 '+s[2]},run:fune},
+  {id:'duello',n:'Duello lampo',i:'fa-bullseye',d:'In due: chi tocca per primo quando scatta il via?',r:'Aspetta che lo schermo diventi arancione e tocca la tua metà per primo. Se anticipi, il punto va all\'avversario. Vince chi arriva a 3.',b:()=>'Fino a 3 punti',run:duello},
+  {id:'simon',n:'Simon',i:'fa-lightbulb',d:'Ripeti la sequenza di luci, sempre più lunga.',r:'Guarda la sequenza e ripetila toccando i colori nello stesso ordine. A ogni livello si aggiunge un passo.',b:()=>'Record: '+ls.g('simon',0),run:simon}
 ];
-const ui=g=>{['#home','#again','#pill'].forEach(s=>$(s).classList.toggle('off',!g))};
+const ui=g=>{['#home','#again','#pill'].forEach(s=>$(s).classList.toggle('off',!g));document.body.classList.toggle('game',g)};
 function renderMenu(){
   const cs=$('#cards');cs.innerHTML='';
   G.forEach((g,n)=>{
@@ -522,10 +476,17 @@ function renderMenu(){
     c.onclick=()=>{if(busy)return;pushed=true;location.hash=g.id};
     cs.append(c)});
 }
+let ro=null;
+function fit(ga){
+  if(ro)ro.disconnect();
+  ro=new ResizeObserver(()=>{ga.style.setProperty('--w',ga.clientWidth+'px');ga.style.setProperty('--h',ga.clientHeight+'px')});
+  ro.observe(ga);
+}
 function start(){
   if(cleanup)cleanup();cleanup=null;keyH=null;
   const p=$('#panel');p.innerHTML='<h2>'+cur.n+'</h2><p class="rule">'+cur.r+'</p>';
-  cleanup=cur.run(p)||null;
+  const ga=ce('div','ga g-'+cur.id);p.append(ga);fit(ga);
+  cleanup=cur.run(ga)||null;
 }
 function swap(a,b,mid){
   if(busy)return;busy=true;a.classList.add('out');
@@ -549,7 +510,14 @@ $('#home').onclick=()=>{
   if(pushed){pushed=false;history.back()}
   else{history.replaceState(null,'',location.pathname+location.search);route()}
 };
+const SK=['parola','memoria','2048','tris','f4','fune','simon'];
+const closeD=()=>{const d=$('#dlg');d.classList.add('out');setTimeout(()=>{d.hidden=true;d.classList.remove('out')},D)};
+$('#reset').onclick=()=>{$('#dlg').hidden=false;$('#dno').focus()};
+$('#dno').onclick=closeD;
+$('#dlg').onclick=e=>{if(e.target.id=='dlg')closeD()};
+$('#dyes').onclick=()=>{try{SK.forEach(k=>localStorage.removeItem('or_'+k))}catch{}closeD();if(!cur)renderMenu()};
 addEventListener('keydown',e=>{
+  if(!$('#dlg').hidden){if(e.key=='Escape')closeD();return}
   if(e.metaKey||e.ctrlKey||e.altKey)return;
   if(e.key=='Escape'&&cur){$('#home').click();return}
   if(keyH)keyH(e)});
